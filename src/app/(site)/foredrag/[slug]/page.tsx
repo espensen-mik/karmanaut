@@ -3,14 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
+import { BookButton } from "@/components/foredrag/book-button";
 import { ForedragFacts } from "@/components/foredrag/foredrag-facts";
 import { ForedragImage } from "@/components/foredrag/foredrag-image";
 import { ShareButtons } from "@/components/foredrag/share-buttons";
 import { Container } from "@/components/layout/container";
-import { PrimaryButton, SecondaryButton } from "@/components/ui/button";
+import { SecondaryButton } from "@/components/ui/button";
 import {
   foredrag,
-  getForedragBookingHref,
   getForedragBySlug,
   getForedragHref,
   type Foredrag,
@@ -97,7 +97,6 @@ export default async function ForedragDetailPage({ params }: ForedragPageProps) 
   }
 
   const url = `${siteConfig.url}${getForedragHref(talk.slug)}`;
-  const bookingHref = getForedragBookingHref(talk.slug);
   const otherTalks = foredrag.filter((item) => item.slug !== talk.slug);
   const [aboutPhoto, takeawayPhoto, ctaPhoto] = talk.gallery;
 
@@ -147,9 +146,9 @@ export default async function ForedragDetailPage({ params }: ForedragPageProps) 
             {talk.summary}
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <PrimaryButton href={bookingHref} className="h-12 px-6 text-[15px]">
+            <BookButton slug={talk.slug} className="h-12 px-6 text-[15px]">
               Book foredraget
-            </PrimaryButton>
+            </BookButton>
             <ShareButtons title={talk.title} summary={talk.summary} url={url} />
           </div>
         </Container>
@@ -238,9 +237,9 @@ export default async function ForedragDetailPage({ params }: ForedragPageProps) 
               jer.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <PrimaryButton href={bookingHref} surface="dark" className="h-12 px-6 text-[15px]">
+              <BookButton slug={talk.slug} surface="dark" className="h-12 px-6 text-[15px]">
                 Book foredraget
-              </PrimaryButton>
+              </BookButton>
               <SecondaryButton
                 href={`tel:${siteConfig.phoneHref}`}
                 surface="dark"

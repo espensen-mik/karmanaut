@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Clock, Users } from "lucide-react";
 
+import { BookButton } from "@/components/foredrag/book-button";
 import { ForedragImage } from "@/components/foredrag/foredrag-image";
 import { Container } from "@/components/layout/container";
 import { PrimaryButton, SecondaryButton } from "@/components/ui/button";
@@ -80,9 +81,9 @@ export default function ForedragPage() {
             <PrimaryButton href="#foredragene" surface="dark" className="h-12 px-6 text-[15px]">
               Se foredragene
             </PrimaryButton>
-            <SecondaryButton href="/kontakt" surface="dark" className="h-12 px-6 text-[15px]">
+            <BookButton variant="secondary" surface="dark" className="h-12 px-6 text-[15px]">
               Book et foredrag
-            </SecondaryButton>
+            </BookButton>
           </div>
         </Container>
       </section>
