@@ -72,6 +72,13 @@ export const foredragPhotos = {
     height: 1800,
     position: "50% 35%",
   },
+  aiMusik: {
+    src: "/foto/foredrag/charlotte-ai-musik.jpg",
+    alt: "Charlotte ved en musik-workshop med LykkeLiga-spillere",
+    width: 1600,
+    height: 1066,
+    position: "70% 35%",
+  },
 } satisfies Record<string, ForedragPhoto>;
 
 export type Foredrag = {
@@ -141,6 +148,38 @@ const allForedrag: readonly Foredrag[] = [
       { title: "Løftet", text: "Midt i sorgen: “Vi vil sgu være lykkelige!”" },
       { title: "Kayas opvækst", text: "Rejser ud i verden, kommunens regelregime og hverdagens sejre." },
       { title: "LykkeLiga", text: "Hvordan jagten på lykke blev til Danmarks Lykkeligste Håndboldliga." },
+    ],
+  },
+  {
+    slug: "ai-i-virkeligheden",
+    photo: foredragPhotos.aiMusik,
+    gallery: [foredragPhotos.aalborg, foredragPhotos.workshop, foredragPhotos.portraet],
+    title: "AI i virkeligheden",
+    tagline: "3 cases om at skabe ægte resultater for mennesker ved brug af AI.",
+    summary:
+      "Når alle kan alting med AI — hvad kan vi så i det hele taget? Hør om 3 konkrete use-cases, der har brugt AI kreativt til at vække ægte følelser i ægte mennesker.",
+    body: [
+      "AI er overalt. Rædselsfulde generiske invitationer til konferencer og fødselsdage. Polerede portrætfotos, som “man faktisk slet ikke kan se er AI…” Men går man dybere end hurtige prompts og sjove funktioner, kan resultaterne skabe ægte følelser.",
+      "Tag bl.a. med rundt i landet til 5 LykkeLiga-hold, og oplev hvordan børn og unge med kognitive funktionsnedsættelser blev sat i førersædet i produktionen af musik. Se hvordan workshops med grin, indlevelse og drømme blev til spillernes helt egne sange og musikvideoer.",
+      "Oplev processen, der skulle finde ind til sjælen af Aalborg Karneval. Hør hvordan mere end 700 mennesker blev inddraget i at beskrive, hvad der findes inde i kernen af et af Danmarks største endagsevents. Lær hvordan AI analyserede den store mængde data og visualiserede dét, der skulle blive til kernefortællingen om Karneval.",
+      "Og tag så med ind i maskinrummet, når helt almindelige mennesker bygger systemer. Ved brug af helt almindelig ChatGPT byggede vi et komplet system til afvikling af et håndboldstævne med 950 deltagere, der alle havde deres helt egne behov.",
+    ],
+    audience: ["Virksomheder", "Aftenskoler", "Netværksgrupper"],
+    duration: "60–90 min.",
+    format: "Foredrag med cases",
+    participants: "20–300",
+    speakers: "Mikael Espensen",
+    takeaways: [
+      "Konkrete eksempler på brug af AI",
+      "Inspiration til at bearbejde resultaterne",
+      "Indsigt i samspillet mellem din kreativitet og maskinen",
+    ],
+    // FORSLAG — not from Mikael & Charlotte yet; confirm or rewrite.
+    outline: [
+      { title: "AI er overalt", text: "Hvad kan vi, når alle kan alting med AI?" },
+      { title: "LykkeLigas egne sange", text: "Når spillerne selv sidder i førersædet i musikproduktionen." },
+      { title: "Sjælen i Karneval", text: "700 stemmer, AI-analyse og en ny kernefortælling." },
+      { title: "Maskinrummet", text: "Et helt stævnesystem til 950 deltagere — bygget med ChatGPT." },
     ],
   },
   {
