@@ -4,6 +4,7 @@ import { useEffect, useId, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 
+import { ForedragSelect } from "@/components/foredrag/foredrag-select";
 import { AccentButton, PrimaryButton } from "@/components/ui/button";
 import { foredrag } from "@/lib/constants/foredrag";
 import { siteConfig } from "@/lib/constants/site";
@@ -37,7 +38,9 @@ export function BookingModal({ open, initialSlug, onClose }: BookingModalProps) 
     document.body.style.overflow = "hidden";
 
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") onClose();
+      // An open dropdown inside the window handles Escape itself and marks
+      // the event as handled; only close the window for a "free" Escape.
+      if (event.key === "Escape" && !event.defaultPrevented) onClose();
     }
 
     document.addEventListener("keydown", handleKeyDown);
@@ -169,24 +172,24 @@ export function BookingModal({ open, initialSlug, onClose }: BookingModalProps) 
                   </div>
 
                   <div className="flex flex-col gap-2">
-                    <label htmlFor={`${id}-foredrag`} className={labelClasses}>
+                    <span id={`${id}-foredrag-label`} className={labelClasses}>
                       Foredrag
-                    </label>
-                    <select
-                      id={`${id}-foredrag`}
+                    </span>
+                    <ForedragSelect
                       name="foredrag"
+                      labelId={`${id}-foredrag-label`}
                       value={slug}
-                      onChange={(event) => setSlug(event.target.value)}
+                      onChange={setSlug}
                       disabled={disabled}
-                      className={inputClasses}
-                    >
-                      <option value="">Ved ikke endnu — giv os et forslag</option>
-                      {foredrag.map((talk) => (
-                        <option key={talk.slug} value={talk.slug}>
-                          {talk.title}
-                        </option>
-                      ))}
-                    </select>
+                      options={[
+                        ...foredrag.map((talk) => ({
+                          value: talk.slug,
+                          label: talk.title,
+                          hint: `${talk.duration} · ${talk.speakers}`,
+                        })),
+                        { value: "", label: "Ved ikke endnu", hint: "Giv os et forslag" },
+                      ]}
+                    />
                   </div>
 
                   <div className="grid gap-5 sm:grid-cols-2">
