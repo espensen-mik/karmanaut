@@ -19,7 +19,7 @@ export const karmaPillars = [
     title: "Workshops",
     icon: siteConfig.icons.workshops,
     description:
-      "Vi har holdt workshops for flere hundrede mennesker og ganske få. I flotte omgivelser på herregårde og slotte. Og i uventede kreative rum, hvor alle sidder på gulvet. Vi hjælper dit team til at tale sammen. Om det svære og det sjove. Om dét der gør jer til et team. Og så hjælper vi jer til at løse svære opgaver sammen.",
+      "Vi har holdt workshops for flere hundrede mennesker og ganske få. I flotte omgivelser på herregårde og slotte. Og i uventede kreative rum, hvor alle sidder på gulvet. Sammen med jer kan vi sætte retning for jeres kommunikation og give formidlingen en kærlig rusketur. Vi kan også sætte fokus på jeres trivsel og skabe fornyet begejstring for alt det gode, I kan sammen.",
     contentTitle: "På rette kurs?",
     body: [
       "Endnu en PowerPoint. Endnu et nyt fint konferencelokale. Ledere der fører alle trygt igennem dagen. Og med en smuk pindemads-buffet som et perfekt punktum.",
