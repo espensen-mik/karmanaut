@@ -1,6 +1,9 @@
 import { Resend } from "resend";
 import { NextResponse } from "next/server";
 
+import { getForedragBySlug, getForedragHref } from "@/lib/constants/foredrag";
+import { siteConfig } from "@/lib/constants/site";
+
 type ContactPayload = {
   name?: string;
   organization?: string;
@@ -76,15 +79,22 @@ export async function POST(request: Request) {
     );
   }
 
+  // Look the talk up here rather than trusting a title sent by the browser.
+  const talk = source.startsWith("foredrag:")
+    ? getForedragBySlug(source.slice("foredrag:".length))
+    : undefined;
+  const subjectTag = talk ? `Booking: ${talk.title}` : source;
+
   const resend = new Resend(apiKey);
 
   const { error } = await resend.emails.send({
     from: fromEmail,
     to: [toEmail],
     replyTo: email,
-    subject: `[${source}] Ny forespørgsel fra ${name}${organization ? ` (${organization})` : ""}`,
+    subject: `[${subjectTag}] Ny forespørgsel fra ${name}${organization ? ` (${organization})` : ""}`,
     text: [
       `Kilde: ${source}`,
+      talk ? `Foredrag: ${talk.title} (${siteConfig.url}${getForedragHref(talk.slug)})` : null,
       `Navn: ${name}`,
       organization ? `Kommer fra: ${organization}` : null,
       `E-mail: ${email}`,
@@ -96,6 +106,7 @@ export async function POST(request: Request) {
       .join("\n"),
     html: `
       <p><strong>Kilde:</strong> ${escapeHtml(source)}</p>
+      ${talk ? `<p><strong>Foredrag:</strong> <a href="${siteConfig.url}${getForedragHref(talk.slug)}">${escapeHtml(talk.title)}</a></p>` : ""}
       <p><strong>Navn:</strong> ${escapeHtml(name)}</p>
       ${organization ? `<p><strong>Kommer fra:</strong> ${escapeHtml(organization)}</p>` : ""}
       <p><strong>E-mail:</strong> <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></p>

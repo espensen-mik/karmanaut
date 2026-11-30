@@ -5,6 +5,7 @@ export const karmaPillars = [
     slug: "raadgivning",
     title: "Rådgivning",
     icon: siteConfig.icons.raadgivning,
+    navDescription: "Karma-tjek af jeres kommunikation, kultur og kreativitet.",
     description:
       "Karmanauterne har gennem mange år i reklamebranchen arbejdet sammen med et utal af kommuner, offentlige organisationer, interesseorganisationer og private virksomheder. Vi rådgiver bl.a. om kommunikation, kreativ konceptudvikling, fællesskab og trivsel ud fra karmanautiske principper.",
     contentTitle: "Karma-tjek",
@@ -18,6 +19,7 @@ export const karmaPillars = [
     slug: "workshops",
     title: "Workshops",
     icon: siteConfig.icons.workshops,
+    navDescription: "For hundreder eller få — på slotte eller på gulvet.",
     description:
       "Vi har holdt workshops for flere hundrede mennesker og ganske få. I flotte omgivelser på herregårde og slotte. Og i uventede kreative rum, hvor alle sidder på gulvet. Sammen med jer kan vi sætte retning for jeres kommunikation og give formidlingen en kærlig rusketur. Vi kan også sætte fokus på jeres trivsel og skabe fornyet begejstring for alt det gode, I kan sammen.",
     contentTitle: "På rette kurs?",
@@ -32,6 +34,7 @@ export const karmaPillars = [
     slug: "projektudvikling",
     title: "Projektudvikling",
     icon: siteConfig.icons.projektudvikling,
+    navDescription: "Fra løs idé til takeoff, inkl. fundraising.",
     description:
       "Du har den løse idé, men mangler hjælp og sparring til at gøre projektet til virkelighed. Vi hjælper med både at udvikle koncept, sætte ord og billeder på og kan endda rådgive og assistere i fundraising. Vi har siddet med ved fødslen på masser af spændende projekter, fra Naturmødet i Hirtshals, til LykkeLiga og Aalborgs Plus Busser.",
     contentTitle: "Er jeres projekt klar til takeoff?",
@@ -43,6 +46,7 @@ export const karmaPillars = [
     slug: "kreative-koncepter",
     title: "Kreative Koncepter",
     icon: siteConfig.icons.kreativeKoncepter,
+    navDescription: "Kampagner, events og firmafester.",
     description:
       "Om du mangler kreativ sparring til kampagner, projekter, events eller firmafester så hjælper vi processen i mål. Vi har arbejdet med kreativ konceptudvikling i 20 år og arbejder målrettet og fokuseret med idéudvikling.",
     contentTitle: "Er ideerne gået på autopilot?",
@@ -56,6 +60,7 @@ export const karmaPillars = [
     slug: "faellesskab-og-team",
     title: "Fællesskab og team",
     icon: siteConfig.icons.faellesskab,
+    navDescription: "Få alle med på holdet — lært i LykkeLiga.",
     description:
       "Fra vores arbejde med LykkeLiga har vi lært at fællesskab og teamfølelse decideret er livsdefinerende. Vi arbejder med at styrke fællesskab i virksomheder - bl.a. gennem spil og kreative workshops.",
     contentTitle: "Alle med på holdet",

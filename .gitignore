@@ -42,3 +42,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Full-size photo originals (web versions live in public/foto/foredrag)
+/public/foto/original/
+/public/foto/Original/

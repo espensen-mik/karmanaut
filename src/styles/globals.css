@@ -34,7 +34,8 @@
   --shadow-button-accent-active: 0 1px 0 #d94a4a,
     inset 0 1px 0 rgb(255 255 255 / 10%);
 
-  --radius-button: 12px;
+  /* Buttons are pills across the site. */
+  --radius-button: 9999px;
   --shadow-soft: 0 24px 64px rgb(26 50 63 / 6%);
 }
 

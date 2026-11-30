@@ -1,13 +1,21 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { Mic } from "lucide-react";
 
 import { PrimaryButton } from "@/components/ui/button";
+import { getForedragHref } from "@/lib/constants/foredrag";
 import { cn } from "@/lib/utils/cn";
 
 type FormStatus = "idle" | "loading" | "success" | "error";
 
-export function InquiryForm() {
+type InquiryFormProps = {
+  /** Set when the visitor came from a talk's "Book foredraget" button. */
+  foredrag?: { slug: string; title: string };
+};
+
+export function InquiryForm({ foredrag }: InquiryFormProps) {
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -29,7 +37,7 @@ export function InquiryForm() {
           email: formData.get("email"),
           message: formData.get("message"),
           website: formData.get("website"),
-          source: "kontakt",
+          source: foredrag ? `foredrag:${foredrag.slug}` : "kontakt",
         }),
       });
 
@@ -52,11 +60,26 @@ export function InquiryForm() {
   }
 
   return (
-    <div className="py-4">
+    <div id="forespoergsel" className="scroll-mt-28 py-4">
       <p className="eyebrow mb-4">Skriv til os</p>
       <h2 className="mb-8 font-display text-display-lg text-navy">
-        Send en forespørgsel
+        {foredrag ? "Book foredraget" : "Send en forespørgsel"}
       </h2>
+      {foredrag ? (
+        <div className="mb-8 flex items-start gap-3 border-l-2 border-coral bg-cream-dark/70 px-4 py-3">
+          <Mic className="mt-0.5 size-5 shrink-0 text-coral" strokeWidth={1.75} aria-hidden="true" />
+          <p className="text-sm leading-relaxed text-navy">
+            Du spørger til foredraget{" "}
+            <Link
+              href={getForedragHref(foredrag.slug)}
+              className="font-semibold underline decoration-coral underline-offset-4"
+            >
+              {foredrag.title}
+            </Link>
+            . Fortæl os gerne dato, sted og hvor mange I er.
+          </p>
+        </div>
+      ) : null}
       <form className="relative space-y-6" onSubmit={handleSubmit}>
         <div
           aria-hidden="true"
@@ -127,6 +150,11 @@ export function InquiryForm() {
             required
             minLength={10}
             disabled={status === "loading"}
+            defaultValue={
+              foredrag
+                ? `Vi er interesserede i foredraget “${foredrag.title}”.\n\n`
+                : undefined
+            }
             placeholder="Fortæl os kort, hvad I er nysgerrige på..."
             className="w-full border-b border-navy/15 bg-transparent px-1 py-3 text-navy outline-none transition-all duration-200 placeholder:text-navy/30 focus:border-coral disabled:opacity-60"
           />
