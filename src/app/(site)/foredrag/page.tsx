@@ -45,7 +45,7 @@ const steps = [
   },
   {
     title: "Vi tager en snak",
-    text: "Vi hører om publikum, rammer og formål, så foredraget rammer plet.",
+    text: "Vi hører om publikum, rammer og formål og sender jer en pris. Først når den er på plads, aftaler vi noget.",
   },
   {
     title: "Vi kommer med karma",
@@ -82,7 +82,7 @@ export default function ForedragPage() {
               Se foredragene
             </PrimaryButton>
             <BookButton variant="secondary" surface="dark" className="h-12 px-6 text-[15px]">
-              Book et foredrag
+              Få en pris
             </BookButton>
           </div>
         </Container>

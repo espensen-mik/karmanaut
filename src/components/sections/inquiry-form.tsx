@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils/cn";
 type FormStatus = "idle" | "loading" | "success" | "error";
 
 type InquiryFormProps = {
-  /** Set when the visitor came from a talk's "Book foredraget" button. */
+  /** Set when the visitor came from a talk's price button. */
   foredrag?: { slug: string; title: string };
 };
 
@@ -63,7 +63,7 @@ export function InquiryForm({ foredrag }: InquiryFormProps) {
     <div id="forespoergsel" className="scroll-mt-28 py-4">
       <p className="eyebrow mb-4">Skriv til os</p>
       <h2 className="mb-8 font-display text-display-lg text-navy">
-        {foredrag ? "Book foredraget" : "Send en forespørgsel"}
+        {foredrag ? "Få en pris på foredraget" : "Send en forespørgsel"}
       </h2>
       {foredrag ? (
         <div className="mb-8 flex items-start gap-3 border-l-2 border-coral bg-cream-dark/70 px-4 py-3">

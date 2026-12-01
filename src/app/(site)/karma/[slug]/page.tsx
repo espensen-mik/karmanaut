@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -61,21 +60,9 @@ export default async function KarmaPillarPage({ params }: KarmaPillarPageProps) 
           priority
         />
         <div className={`flex flex-col justify-end gap-6 py-12 lg:py-20 ${edgePadding}`}>
-          <div className="flex items-center gap-4">
-            <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-cream p-1.5">
-              <Image
-                src={pillar.icon}
-                alt=""
-                width={112}
-                height={112}
-                aria-hidden="true"
-                className="size-full object-contain"
-              />
-            </span>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-coral-light">
-              Karma er…
-            </p>
-          </div>
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-coral-light">
+            Karma er…
+          </p>
           <h1 className="font-display text-[clamp(3.25rem,8vw,8rem)] leading-[0.86]">
             {pillar.title}
           </h1>
@@ -242,16 +229,8 @@ export default async function KarmaPillarPage({ params }: KarmaPillarPageProps) 
           <ul className="grid sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-4">
             {otherPillars.map((other) => (
               <li key={other.slug} className="border-b border-navy/15">
-                <Link href={other.href} className="group flex items-center gap-3.5 py-5">
-                  <Image
-                    src={other.icon}
-                    alt=""
-                    width={128}
-                    height={128}
-                    aria-hidden="true"
-                    className="size-16 shrink-0 object-contain"
-                  />
-                  <span className="flex flex-col gap-0.5">
+                <Link href={other.href} className="group flex py-5">
+                  <span className="flex flex-col gap-1">
                     <span className="font-display text-[28px] leading-none text-navy group-hover:text-coral-dark">
                       {other.title}
                     </span>

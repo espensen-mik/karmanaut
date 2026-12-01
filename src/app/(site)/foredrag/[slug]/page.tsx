@@ -147,10 +147,13 @@ export default async function ForedragDetailPage({ params }: ForedragPageProps) 
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <BookButton slug={talk.slug} className="h-12 px-6 text-[15px]">
-              Book foredraget
+              Få en pris på foredraget
             </BookButton>
             <ShareButtons title={talk.title} summary={talk.summary} url={url} />
           </div>
+          <p className="mt-3 text-sm text-navy/65">
+            Uforpligtende. I får en pris, før noget er aftalt.
+          </p>
         </Container>
       </section>
 
@@ -241,12 +244,12 @@ export default async function ForedragDetailPage({ params }: ForedragPageProps) 
               Skal vi komme forbi?
             </h2>
             <p className="mt-4 max-w-lg text-lg leading-relaxed text-cream/80">
-              Skriv eller ring, så finder vi en dato og tilpasser foredraget til
-              jer.
+              Skriv eller ring, så sender vi en pris, finder en dato og tilpasser
+              foredraget til jer.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <BookButton slug={talk.slug} surface="dark" className="h-12 px-6 text-[15px]">
-                Book foredraget
+                Få en pris
               </BookButton>
               <SecondaryButton
                 href={`tel:${siteConfig.phoneHref}`}

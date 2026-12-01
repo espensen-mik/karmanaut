@@ -5,6 +5,7 @@ import { Section } from "@/components/layout/section";
 import { ContactCard } from "@/components/cards/contact-card";
 import { KontaktHero } from "@/components/hero/kontakt-hero";
 import { InquiryForm } from "@/components/sections/inquiry-form";
+import { TeamContact } from "@/components/sections/team-contact";
 import { getForedragBySlug } from "@/lib/constants/foredrag";
 
 export const metadata: Metadata = {
@@ -28,6 +29,8 @@ export default async function KontaktPage({ searchParams }: KontaktPageProps) {
         title="Lad os tage en snak"
         description="Uanset om du er nysgerrig på Karma, foredrag eller noget helt tredje — vi er klar til en uforpligtende samtale."
       />
+
+      <TeamContact />
 
       <Section
         animate={false}

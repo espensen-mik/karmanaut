@@ -122,7 +122,7 @@ export function BookingModal({ open, initialSlug, onClose }: BookingModalProps) 
             <div className="flex shrink-0 items-start justify-between gap-4 bg-navy px-6 py-5 text-cream">
               <div className="min-w-0">
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-coral-light">
-                  Book et foredrag
+                  Få en pris
                 </p>
                 <h2
                   id={`${id}-title`}
@@ -130,6 +130,9 @@ export function BookingModal({ open, initialSlug, onClose }: BookingModalProps) 
                 >
                   {selectedTalk ? selectedTalk.title : "Hvilket foredrag?"}
                 </h2>
+                <p className="mt-2 text-sm text-cream/75">
+                  Uforpligtende: I får en pris, før noget er aftalt.
+                </p>
               </div>
               <button
                 type="button"
@@ -147,7 +150,7 @@ export function BookingModal({ open, initialSlug, onClose }: BookingModalProps) 
                   <p className="font-display text-3xl text-navy">Tak for jeres forespørgsel</p>
                   <p className="mx-auto mt-4 max-w-sm text-base leading-relaxed text-navy/75">
                     Vi vender tilbage inden for et par hverdage med et bud på dato
-                    og pris. Har det travlt, så ring på {siteConfig.phone}.
+                    og pris. Har I travlt, så ring på {siteConfig.phone}.
                   </p>
                   <AccentButton type="button" className="mt-8 h-12 px-6" onClick={onClose}>
                     Luk
@@ -305,7 +308,7 @@ export function BookingModal({ open, initialSlug, onClose }: BookingModalProps) 
                       {disabled ? "Sender..." : "Send forespørgsel"}
                     </PrimaryButton>
                     <p className="text-sm text-navy/60">
-                      Uforpligtende — vi svarer inden for et par hverdage.
+                      Vi sender en pris inden for et par hverdage.
                     </p>
                   </div>
                 </form>
