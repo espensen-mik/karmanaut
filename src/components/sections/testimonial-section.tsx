@@ -3,6 +3,8 @@ import Image from "next/image";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { PlanetBadge } from "@/components/illustrations/planet-badge";
+import { InlineLink } from "@/components/ui/inline-link";
+import { getCaseHref } from "@/lib/constants/cases";
 import { siteConfig } from "@/lib/constants/site";
 
 export function TestimonialSection() {
@@ -54,7 +56,7 @@ export function TestimonialSection() {
               </div>
             </div>
 
-            <footer className="mt-8 border-t border-navy/10 pt-6">
+            <footer className="mt-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-5 border-t border-navy/10 pt-6">
               <cite className="not-italic">
                 <span className="block font-display text-2xl tracking-wide text-navy lg:text-3xl">
                   Kasper Brix
@@ -68,6 +70,12 @@ export function TestimonialSection() {
                   North Shore Surf
                 </a>
               </cite>
+              <InlineLink
+                href={getCaseHref("de-maritime-huse")}
+                className="text-coral hover:text-coral-dark"
+              >
+                Læs casen om De Maritime Huse
+              </InlineLink>
             </footer>
           </blockquote>
         </div>
