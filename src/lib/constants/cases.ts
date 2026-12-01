@@ -124,6 +124,13 @@ const vardigPhoto = (
   position: options.position,
 });
 
+const northShorePhoto = (
+  name: string,
+  alt: string,
+  size: { width: number; height: number },
+  position?: string,
+): CasePhoto => ({ src: `/foto/cases/north-shore/${name}.jpg`, alt, ...size, position });
+
 const allCases: readonly Case[] = [
   {
     slug: "livet-paa-sidelinjen",
@@ -203,6 +210,116 @@ const allCases: readonly Case[] = [
         label: "Støttet af",
         value: "Indenrigs- og Sundhedsministeriet som en del af Tag Stilling-partnerskabet",
       },
+    ],
+  },
+  {
+    slug: "de-maritime-huse",
+    client: "North Shore Surf",
+    title: "De Maritime Huse",
+    tagline:
+      "Konceptoplægget, der skulle vinde forpagtningen af den nye surfcafé ved Løkken Strand – og gjorde det.",
+    summary:
+      "Brødrene Brix havde brugt 10 år på at skabe et surfmiljø i Løkken. Da caféen kom i udbud, hjalp vi dem med det konceptoplæg, der vandt forpagtningen af De Maritime Huse.",
+    year: "2024",
+    services: ["Konceptudvikling", "Kommunikation", "Design"],
+    readingTime: "3 min.",
+    photo: northShorePhoto(
+      "surfere-gaar-i-vandet",
+      "Surfskoleelever i North Shore Surf-trøjer går ud i vandet med deres boards ved Løkken",
+      { width: 2304, height: 1536 },
+      "50% 80%",
+    ),
+    ctaPhoto: northShorePhoto(
+      "to-surfere-paa-boelgen",
+      "To surfere rider på den samme bølge",
+      { width: 2048, height: 1366 },
+      "45% 50%",
+    ),
+    blocks: [
+      {
+        type: "text",
+        lead: true,
+        paragraphs: [
+          "10 år. Så længe havde brødrene Kasper og Jonas Brix svedt, blødt og kæmpet for at skabe et helt nyt surfmiljø omkring den gamle iskiosk ved Løkken Strand. Sammen havde de ikke bare opbygget virksomheden North Shore Surf – de havde opbygget en hel kultur omkring surfing i Løkken. Givet byen et helt nyt liv.",
+        ],
+      },
+      {
+        type: "photo",
+        size: "full",
+        photo: northShorePhoto(
+          "faellesbillede-ved-surfcafeen",
+          "Hundredvis af mennesker med armene i vejret foran North Shore Surfs café i klitterne",
+          { width: 2048, height: 932 },
+          "50% 40%",
+        ),
+        caption: "North Shore Surf og den gamle surfcafé ved Løkken Strand",
+      },
+
+      { type: "chapter", number: "01", title: "Mere end en opgave" },
+      {
+        type: "text",
+        paragraphs: [
+          "Da Hjørring Kommune i samarbejde med bl.a. Realdania planlagde at rive den gamle iskiosk/surfcafé ned til fordel for en ny moderne café, blev forpagtningen af bygningerne sendt i åbent udbud. Brødrene henvendte sig til os for hjælp til at skabe og beskrive et koncept, der skulle vinde forpagtningsaftalen.",
+          "Og det var tydeligvis ikke bare en “opgave”… det var livsnerve, hjerte og sjæl. Brødrene SKULLE vinde forpagtningen – ellers ville deres verden synke i grus.",
+        ],
+      },
+      {
+        type: "gallery",
+        items: [
+          {
+            layout: "big",
+            photo: northShorePhoto(
+              "maritime-huse-pladsen",
+              "Visualisering af pladsen ved De Maritime Huse med surfere på vej mod stranden",
+              { width: 1392, height: 924 },
+              "50% 85%",
+            ),
+            caption: "De Maritime Huse · Visualisering: Arkitektfirmaet Hovaldt",
+          },
+          {
+            layout: "big",
+            photo: northShorePhoto(
+              "maritime-huse-cafeen",
+              "Visualisering af den nye café ved De Maritime Huse med fiskerbåde på stranden",
+              { width: 1390, height: 922 },
+              "60% 85%",
+            ),
+            caption: "Den nye café · Visualisering: Arkitektfirmaet Hovaldt",
+          },
+        ],
+      },
+
+      { type: "chapter", number: "02", title: "Konceptet der vandt" },
+      {
+        type: "text",
+        paragraphs: [
+          "Vi udarbejdede i tæt samarbejde med brødrene Brix et kreativt og levende konceptoplæg, der tydeligt formidlede den ild, som de havde for projektet. North Shore Surf vandt forpagtningen i konkurrence med flere andre bud – og i dag er North Shore Surf og den nye café et centrum for surfkulturen i Nordjylland.",
+        ],
+      },
+      {
+        type: "photo",
+        photo: northShorePhoto(
+          "konceptoplaeg",
+          "Opslag fra konceptoplægget til De Maritime Huse lagt ud side om side",
+          { width: 1920, height: 1280 },
+        ),
+        caption: "Konceptoplægget, North Shore Surf afleverede til Hjørring Kommune",
+      },
+      {
+        type: "quote",
+        text: [
+          "Da vi hos North Shore Surf skulle byde på forpagtningen af De Maritime Huse og genvinde vores surfcafé, hjalp Mikael os med at udvikle og beskrive vores koncept. Vi ledte efter én, der kunne forstå vores rejse – og især de følelser, der er forbundet med 10 års flid og alt, hvad det indebærer.",
+          "Samarbejdet var nemt og effektivt, fordi Mikael med sin store erfaringsrygsæk hjalp os med både at komme i mål inden for den aftalte tid og den økonomiske ramme. Vi afleverede et flot, visuelt og gennemarbejdet materiale til kommunen – og vi vandt forpagtningen af caféen.",
+          "Et løkkendarisk samarbejde!",
+        ],
+        name: "Kasper Brix",
+        role: "North Shore Surf",
+      },
+    ],
+    credits: [
+      { label: "Kunde", value: "North Shore Surf" },
+      { label: "Koncept og konceptoplæg", value: "Karmanaut i samarbejde med Kasper og Jonas Brix" },
+      { label: "Visualiseringer", value: "Arkitektfirmaet Hovaldt" },
     ],
   },
   {
