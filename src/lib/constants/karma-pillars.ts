@@ -2,12 +2,30 @@ import { siteConfig } from "@/lib/constants/site";
 
 export const karmaPillars = [
   {
-    slug: "raadgivning",
-    title: "Rådgivning",
-    icon: siteConfig.icons.raadgivning,
-    navDescription: "Karma-tjek af jeres kommunikation, kultur og kreativitet.",
+    slug: "kommunikation",
+    title: "Kommunikation",
+    icon: siteConfig.icons.kommunikation,
+    navDescription: "Koncepter, tekster og strategier, der hænger sammen.",
     description:
-      "Karmanauterne har gennem mange år i reklamebranchen arbejdet sammen med et utal af kommuner, offentlige organisationer, interesseorganisationer og private virksomheder. Vi rådgiver bl.a. om kommunikation, kreativ konceptudvikling, fællesskab og trivsel ud fra karmanautiske principper.",
+      "Karmanauterne har gennem mange år i reklamebranchen arbejdet sammen med et utal af kommuner, offentlige organisationer, interesseorganisationer og private virksomheder. Omdrejningspunktet har altid været den gode kommunikation. Mellem mennesker. Til kunder. Og mellem organisationer og deres omverden. Når man kender og forstår hinanden, er det nu engang nemmere at handle sammen, arbejde sammen og flytte sig et nyt sted hen.",
+    /** Extra text shown between the hero and the main content block. */
+    intro: {
+      paragraphs: [
+        "Hos Karmanaut hjælper vi med at få mennesker, idéer og budskaber til at hænge sammen. Måske er der brug for at give kommunikationen en rusketur. Måske skal der tænkes helt nyt for at få ambitionerne i mål. Måske skal alle planer og idéer sættes sammen til en ny og målrettet strategi, der kan rykke jer videre.",
+      ],
+      listTitle: "Vi kan fx hjælpe med:",
+      list: [
+        "Udvikling af kreative koncepter",
+        "Tekstforfatning",
+        "Kommunikationsstrategier",
+        "Medarbejderkommunikation",
+      ],
+      outro: [
+        "Og så er vi 100-meter-mestre i at levere aha-oplevelser, velmente røfler og kreative indspark, der får tingene til at falde på plads. Eller i hvert fald til at falde lidt anderledes.",
+        "Brug os som et friskt pust til fx workshops eller foredrag – eller som en fast løbende makker, der kan styrke jeres profil, organisation og fællesskab.",
+        "Tidligere har vi bl.a. lavet en visuel strategi for indretningen af Børneuniverset på Aalborg Universitetshospital, sendt Råbjerg Mile på vandretur til Rådhuspladsen, lavet et utal af holdningsbearbejdende kampagner inden for fx rygning og trafiksikkerhed, støbt de første tanker om Naturmødet – og hentet fondsmidler til at realisere dem og ikke mindst skabt den brandingplatform, som LykkeLiga står på nu.",
+      ],
+    },
     contentTitle: "Karma-tjek",
     body: [
       "Alle virksomheder og organisationer skaber karma. Spørgsmålet er bare hvilken. Hver eneste beslutning, kampagne, medarbejderoplevelse og kundekontakt efterlader et aftryk. Dette aftryk former jeres omdømme, kultur og fremtid. Derfor hjælper vi med at skabe god karma gennem stærk kommunikation, kreative koncepter og positive arbejdsfællesskaber.",

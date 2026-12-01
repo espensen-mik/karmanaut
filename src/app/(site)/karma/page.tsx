@@ -11,7 +11,7 @@ import { karmaPillarsWithHref } from "@/lib/constants/karma-pillars";
 export const metadata: Metadata = {
   title: "Karma er...",
   description:
-    "Karma er rådgivning, workshops, projektudvikling, kreative koncepter og fællesskab — udviklet til mennesker, ikke powerpoints.",
+    "Karma er kommunikation, workshops, projektudvikling, kreative koncepter og fællesskab — udviklet til mennesker, ikke powerpoints.",
 };
 
 export default function KarmaPage() {

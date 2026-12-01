@@ -2,9 +2,9 @@ export const siteConfig = {
   name: "Karmanaut",
   url: "https://www.karmanaut.dk",
   description:
-    "Karmanaut hjælper virksomheder og organisationer med at gøre gode ting med gode mennesker. Vi skaber karma gennem rådgivning, workshops og kreative koncepter.",
+    "Karmanaut hjælper virksomheder og organisationer med at gøre gode ting med gode mennesker. Vi skaber karma gennem kommunikation, workshops og kreative koncepter.",
   heroDescription:
-    "Karmanaut hjælper virksomheder og organisationer med at gøre gode ting med gode mennesker. Det kræver skarp kommunikation, kreativ formidling og idéer, der kan bruges til noget - og vil noget. Derfor arbejder vi med alt fra rådgivning og projektudvikling til workshops, foredrag og kreative koncepter fra vores karmanautiske kontor i Aalborg.",
+    "Karmanaut hjælper virksomheder og organisationer med at gøre gode ting med gode mennesker. Det kræver skarp kommunikation, kreativ formidling og idéer, der kan bruges til noget - og vil noget. Derfor arbejder vi med alt fra kommunikation og projektudvikling til workshops, foredrag og kreative koncepter fra vores karmanautiske kontor i Aalborg.",
   karmanauterneDescription:
     "Du tager 20 års erfaring som selvstændig i reklamebranchen og tilføjer erfaringer med at konceptudvikle, opbygge og drifte Danmarks Lykkeligste Håndboldliga. Karmanauterne Mikael & Charlotte Espensen er nogle af hovedkræfterne bag LykkeLiga og har på egen krop mærket, hvordan karma kommer tilbage.",
   company: "Karmanaut ApS",
@@ -33,7 +33,7 @@ export const siteConfig = {
   },
   heart: "/hjerte.svg",
   icons: {
-    raadgivning: "/ikoner/raadgivning.png",
+    kommunikation: "/ikoner/kommunikation.png",
     workshops: "/ikoner/workshops.png",
     projektudvikling: "/ikoner/projektudvikling.png",
     kreativeKoncepter: "/ikoner/Kreatekoncepter.png",

@@ -12,6 +12,12 @@ const nextConfig: NextConfig = {
         destination: "/",
         permanent: true,
       },
+      {
+        // "Rådgivning" was renamed "Kommunikation".
+        source: "/karma/raadgivning",
+        destination: "/karma/kommunikation",
+        permanent: true,
+      },
     ];
   },
 };
