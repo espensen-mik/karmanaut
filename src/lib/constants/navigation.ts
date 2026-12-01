@@ -26,6 +26,7 @@ export const karmaNavItems: readonly NavChildItem[] = karmaPillars.map(
 export const navItems: readonly NavItem[] = [
   { label: "Karma er…", href: "/karma", children: karmaNavItems },
   { label: "Foredrag", href: "/foredrag" },
+  { label: "Cases", href: "/cases" },
   { label: "Om os", href: "/om-os" },
   { label: "Kontakt", href: "/kontakt" },
 ];
