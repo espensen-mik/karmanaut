@@ -1,6 +1,53 @@
+import { foredragPhotos, type ForedragPhoto } from "@/lib/constants/foredrag";
 import { siteConfig } from "@/lib/constants/site";
 
-export const karmaPillars = [
+/**
+ * The five "Karma er…" products. Each becomes a page at /karma/<slug>.
+ *
+ * Page layout, top to bottom: hero (title, lead, photo) → optional
+ * "Vi kan fx hjælpe med" band → `contentTitle` as a big line beside `body`
+ * → optional track record → optional statement → closing navy section
+ * (`spotlight`, or a plain "Skal vi tage en snak?") → the other products.
+ */
+export type KarmaPillar = {
+  slug: string;
+  title: string;
+  icon: string;
+  /** One line under the title in the menu. */
+  navDescription: string;
+  /** Overview pages, front page and link previews. */
+  description: string;
+  /** Hero text on the product's own page. Default: `description`. */
+  lead?: string;
+  /** Hero photo. */
+  photo: ForedragPhoto;
+  /** Photo beside the closing navy section. */
+  sidePhoto: ForedragPhoto;
+  helpWith?: readonly string[];
+  /** Shown big, beside `body`. */
+  contentTitle: string;
+  body: readonly string[];
+  track?: { title: string; items: readonly string[]; photo: ForedragPhoto };
+  statement?: { text: string; aside?: string; paragraphs?: readonly string[] };
+  /** Replaces the plain closing section with content of its own. */
+  spotlight?: {
+    eyebrow?: string;
+    title: string;
+    paragraphs: readonly string[];
+    closing?: string;
+    cta: string;
+  };
+};
+
+const casePhoto = (
+  path: string,
+  alt: string,
+  width: number,
+  height: number,
+  position?: string,
+): ForedragPhoto => ({ src: `/foto/cases/${path}.jpg`, alt, width, height, position });
+
+export const karmaPillars: readonly KarmaPillar[] = [
   {
     slug: "kommunikation",
     title: "Kommunikation",
@@ -8,35 +55,61 @@ export const karmaPillars = [
     navDescription: "Koncepter, tekster og strategier, der hænger sammen.",
     description:
       "Karmanauterne har gennem mange år i reklamebranchen arbejdet sammen med et utal af kommuner, offentlige organisationer, interesseorganisationer og private virksomheder. Omdrejningspunktet har altid været den gode kommunikation. Mellem mennesker. Til kunder. Og mellem organisationer og deres omverden. Når man kender og forstår hinanden, er det nu engang nemmere at handle sammen, arbejde sammen og flytte sig et nyt sted hen.",
-    /** Extra text shown between the hero and the main content block. */
-    intro: {
+    lead: "Omdrejningspunktet har altid været den gode kommunikation. Mellem mennesker. Til kunder. Og mellem organisationer og deres omverden.",
+    photo: { ...foredragPhotos.aalborg, position: "60% 50%" },
+    sidePhoto: foredragPhotos.workshop,
+    helpWith: [
+      "Udvikling af kreative koncepter",
+      "Tekstforfatning",
+      "Kommunikationsstrategier",
+      "Medarbejderkommunikation",
+    ],
+    contentTitle:
+      "Når man kender og forstår hinanden, er det nu engang nemmere at handle sammen.",
+    body: [
+      "Karmanauterne har gennem mange år i reklamebranchen arbejdet sammen med et utal af kommuner, offentlige organisationer, interesseorganisationer og private virksomheder.",
+      "Hos Karmanaut hjælper vi med at få mennesker, idéer og budskaber til at hænge sammen. Måske er der brug for at give kommunikationen en rusketur. Måske skal der tænkes helt nyt for at få ambitionerne i mål. Måske skal alle planer og idéer sættes sammen til en ny og målrettet strategi, der kan rykke jer videre.",
+    ],
+    track: {
+      title: "Tidligere har vi bl.a.",
+      items: [
+        "Lavet en visuel strategi for indretningen af Børneuniverset på Aalborg Universitetshospital",
+        "Sendt Råbjerg Mile på vandretur til Rådhuspladsen",
+        "Lavet et utal af holdningsbearbejdende kampagner inden for fx rygning og trafiksikkerhed",
+        "Støbt de første tanker om Naturmødet – og hentet fondsmidler til at realisere dem",
+        "Skabt den brandingplatform, som LykkeLiga står på nu",
+      ],
+      photo: casePhoto(
+        "north-shore/konceptoplaeg",
+        "Opslag fra konceptoplægget til De Maritime Huse lagt ud side om side",
+        1920,
+        1280,
+      ),
+    },
+    statement: {
+      text: "Og så er vi 100-meter-mestre i at levere aha-oplevelser, velmente røfler og kreative indspark, der får tingene til at falde på plads.",
+      aside: "Eller i hvert fald til at falde lidt anderledes.",
       paragraphs: [
-        "Hos Karmanaut hjælper vi med at få mennesker, idéer og budskaber til at hænge sammen. Måske er der brug for at give kommunikationen en rusketur. Måske skal der tænkes helt nyt for at få ambitionerne i mål. Måske skal alle planer og idéer sættes sammen til en ny og målrettet strategi, der kan rykke jer videre.",
-      ],
-      listTitle: "Vi kan fx hjælpe med:",
-      list: [
-        "Udvikling af kreative koncepter",
-        "Tekstforfatning",
-        "Kommunikationsstrategier",
-        "Medarbejderkommunikation",
-      ],
-      outro: [
-        "Og så er vi 100-meter-mestre i at levere aha-oplevelser, velmente røfler og kreative indspark, der får tingene til at falde på plads. Eller i hvert fald til at falde lidt anderledes.",
         "Brug os som et friskt pust til fx workshops eller foredrag – eller som en fast løbende makker, der kan styrke jeres profil, organisation og fællesskab.",
-        "Tidligere har vi bl.a. lavet en visuel strategi for indretningen af Børneuniverset på Aalborg Universitetshospital, sendt Råbjerg Mile på vandretur til Rådhuspladsen, lavet et utal af holdningsbearbejdende kampagner inden for fx rygning og trafiksikkerhed, støbt de første tanker om Naturmødet – og hentet fondsmidler til at realisere dem og ikke mindst skabt den brandingplatform, som LykkeLiga står på nu.",
       ],
     },
-    contentTitle: "Karma-tjek",
-    body: [
-      "Alle virksomheder og organisationer skaber karma. Spørgsmålet er bare hvilken. Hver eneste beslutning, kampagne, medarbejderoplevelse og kundekontakt efterlader et aftryk. Dette aftryk former jeres omdømme, kultur og fremtid. Derfor hjælper vi med at skabe god karma gennem stærk kommunikation, kreative koncepter og positive arbejdsfællesskaber.",
-      "Brug os til at kigge jeres interne og eksterne karma efter i sømmene og komme med ideer til, hvordan I fx kan styrke teamet, føre jeres kommunikation mod nye højder eller få en kreativ rusketur.",
-      "God karma starter, når jeres kultur, kommunikation og kreativitet peger i samme retning.",
-    ],
+    spotlight: {
+      eyebrow: "Sådan starter vi",
+      title: "Karma-tjek",
+      paragraphs: [
+        "Alle virksomheder og organisationer skaber karma. Spørgsmålet er bare hvilken. Hver eneste beslutning, kampagne, medarbejderoplevelse og kundekontakt efterlader et aftryk. Dette aftryk former jeres omdømme, kultur og fremtid. Derfor hjælper vi med at skabe god karma gennem stærk kommunikation, kreative koncepter og positive arbejdsfællesskaber.",
+        "Brug os til at kigge jeres interne og eksterne karma efter i sømmene og komme med idéer til, hvordan I fx kan styrke teamet, føre jeres kommunikation mod nye højder eller få en kreativ rusketur.",
+      ],
+      closing: "God karma starter, når jeres kultur, kommunikation og kreativitet peger i samme retning.",
+      cta: "Book et karma-tjek",
+    },
   },
   {
     slug: "workshops",
     title: "Workshops",
     icon: siteConfig.icons.workshops,
+    photo: foredragPhotos.charlotteWorkshop,
+    sidePhoto: foredragPhotos.workshop,
     navDescription: "For hundreder eller få — på slotte eller på gulvet.",
     description:
       "Vi har holdt workshops for flere hundrede mennesker og ganske få. I flotte omgivelser på herregårde og slotte. Og i uventede kreative rum, hvor alle sidder på gulvet. Sammen med jer kan vi sætte retning for jeres kommunikation og give formidlingen en kærlig rusketur. Vi kan også sætte fokus på jeres trivsel og skabe fornyet begejstring for alt det gode, I kan sammen.",
@@ -52,6 +125,19 @@ export const karmaPillars = [
     slug: "projektudvikling",
     title: "Projektudvikling",
     icon: siteConfig.icons.projektudvikling,
+    photo: casePhoto(
+      "north-shore/faellesbillede-ved-surfcafeen",
+      "Hundredvis af mennesker med armene i vejret foran North Shore Surfs café i klitterne",
+      2048,
+      932,
+      "50% 40%",
+    ),
+    sidePhoto: casePhoto(
+      "north-shore/konceptoplaeg",
+      "Opslag fra konceptoplægget til De Maritime Huse lagt ud side om side",
+      1920,
+      1280,
+    ),
     navDescription: "Fra løs idé til takeoff, inkl. fundraising.",
     description:
       "Du har den løse idé, men mangler hjælp og sparring til at gøre projektet til virkelighed. Vi hjælper med både at udvikle koncept, sætte ord og billeder på og kan endda rådgive og assistere i fundraising. Vi har siddet med ved fødslen på masser af spændende projekter, fra Naturmødet i Hirtshals, til LykkeLiga og Aalborgs Plus Busser.",
@@ -64,6 +150,13 @@ export const karmaPillars = [
     slug: "kreative-koncepter",
     title: "Kreative Koncepter",
     icon: siteConfig.icons.kreativeKoncepter,
+    photo: casePhoto(
+      "ai-musik/post-its-paa-gulvet",
+      "Gule post-its med ord som Rock, Sved og Highfive spredt ud på gulvet",
+      1600,
+      1066,
+    ),
+    sidePhoto: foredragPhotos.charlotte,
     navDescription: "Kampagner, events og firmafester.",
     description:
       "Om du mangler kreativ sparring til kampagner, projekter, events eller firmafester så hjælper vi processen i mål. Vi har arbejdet med kreativ konceptudvikling i 20 år og arbejder målrettet og fokuseret med idéudvikling.",
@@ -78,6 +171,19 @@ export const karmaPillars = [
     slug: "faellesskab-og-team",
     title: "Fællesskab og team",
     icon: siteConfig.icons.faellesskab,
+    photo: casePhoto(
+      "ai-musik/charlotte-sammenhold",
+      "Charlotte smiler og holder en seddel med ordet Sammenhold",
+      1600,
+      1066,
+      "25% 12%",
+    ),
+    sidePhoto: casePhoto(
+      "ai-musik/sammenhold",
+      "En gul seddel med ordet Sammenhold hængt op med en knappenål",
+      1600,
+      1066,
+    ),
     navDescription: "Få alle med på holdet — lært i LykkeLiga.",
     description:
       "Fra vores arbejde med LykkeLiga har vi lært at fællesskab og teamfølelse decideret er livsdefinerende. Vi arbejder med at styrke fællesskab i virksomheder - bl.a. gennem spil og kreative workshops.",
@@ -88,11 +194,9 @@ export const karmaPillars = [
       "Vi kan ikke komme og skabe jeres kultur på en eftermiddag. Vi kan heller ikke fremme holdfølelse, fordi vi siger, at det er vigtigt. Men vi kan åbne jeres øjne for hinandens styrker. Få jer til at grine sammen. Opbygge nye fælles historier, som ikke kun handler om, hvem der drak mest til julefrokosten. Måske starter det med ledelsen? Måske skal hele teamet samles. Måske er det konkrete værktøjer, som I selv kan bruge i hverdagen til at opbygge et “vi”? Måske handler det om målrettet hjælp til rekruttering eller onboarding? Fortæl os hvor skoen trykker - så kommer vi med en plan og forslag til handling.",
     ],
   },
-] as const;
+];
 
-export type KarmaPillar = (typeof karmaPillars)[number];
-
-export function getKarmaPillarHref(slug: KarmaPillar["slug"]) {
+export function getKarmaPillarHref(slug: string) {
   return `/karma/${slug}`;
 }
 
