@@ -99,8 +99,8 @@ export type Foredrag = {
   tagline: string;
   /** Short text for the overview card and link previews. */
   summary: string;
-  /** Longer text on the talk's own page, one string per paragraph. */
-  body: readonly string[];
+  /** Longer text on the talk's own page: one string per paragraph, or a subheading. */
+  body: readonly (string | { heading: string })[];
   /** Who the talk is for. */
   audience: readonly string[];
   /** E.g. "45–60 min." */
@@ -113,7 +113,7 @@ export type Foredrag = {
   /** What the audience leaves with. */
   takeaways: readonly string[];
   /** How the talk runs, step by step. */
-  outline: readonly { title: string; text: string }[];
+  outline: readonly { title: string; text?: string }[];
 };
 
 const allForedrag: readonly Foredrag[] = [
@@ -180,6 +180,47 @@ const allForedrag: readonly Foredrag[] = [
       { title: "LykkeLigas egne sange", text: "Når spillerne selv sidder i førersædet i musikproduktionen." },
       { title: "Sjælen i Karneval", text: "700 stemmer, AI-analyse og en ny kernefortælling." },
       { title: "Maskinrummet", text: "Et helt stævnesystem til 950 deltagere — bygget med ChatGPT." },
+    ],
+  },
+  {
+    slug: "storhedsvanvid-som-strategi",
+    photo: foredragPhotos.sal,
+    gallery: [foredragPhotos.portraet, foredragPhotos.aalborg, foredragPhotos.scene],
+    title: "Storhedsvanvid som strategi",
+    tagline: "Om at tænke større, end man er – og blive større, end man troede muligt.",
+    summary:
+      "Et erhvervsorienteret foredrag om at bruge tilsyneladende urealistiske ambitioner som strategisk drivkraft. Om at tage en position, før omverdenen tildeler én den, og om hvordan kommunikation kan skabe virkelighed.",
+    body: [
+      "Foredraget tager afsæt i vores egen historie fra Weltklasse og LykkeLiga, men kommer også med eksempler fra andre virksomheder og organisationer, hvor storhedsvanviddet blev motor for succes.",
+      "For hvad nu, hvis det ikke er så tosset at sigte efter noget, der umiddelbart virker helt uopnåeligt? Hvad nu, hvis det at turde tænke stort faktisk er første skridt på vejen til at blive stor?",
+      { heading: "Jante-hvad?" },
+      "Hvad sker der, når man giver sig selv lov til at tro på det, der nærmest lyder umuligt? Når man flyver derop, hvor Janteloven ikke længere kan nå én? Når man tror så meget på en idé, at man bare MÅ følge den?",
+      "Med dette foredrag åbner vi døren til en verden af ukuelig selvtillid, skæve ambitioner og en nærmest urimelig tro på, at det nok skal lykkes. Vi fortæller om, hvordan man kan gå fra en idé, som andre måske trækker lidt på smilebåndet over – til noget, der pludselig står lysende klart for alle.",
+      "Vi fortæller om modet til at tage plads, om at turde melde ambitionerne ud, før man nødvendigvis har alle svarene, og om den særlige kraft, der opstår, når man får andre til at tro på det samme som én selv.",
+      "Naivt? Måske. Dumdristigt? Måske også. Men vores eksempler er ikke til at tage fejl af: Den store succes er altid kommet, når vi har turdet at kaste os ud på dybt vand og tro på lortet.",
+    ],
+    audience: [
+      "Virksomhedsledere",
+      "Iværksættere",
+      "Bestyrelser",
+      "Erhvervsnetværk",
+      "Marketingfolk",
+      "Lederkonferencer",
+    ],
+    duration: "60 min.",
+    format: "Foredrag med spørgsmål",
+    participants: "20–100",
+    speakers: "Mikael Espensen",
+    takeaways: [
+      "Konkrete eksempler på, hvordan man kan skabe noget stort ud af ingenting",
+      "Et lille kærligt skub til at give idéerne vinger. Også dem, der lyder lidt for vilde",
+      "Et energi-boost, der hjælper til at bekæmpe plejer og “det-kan-man-da-ikke”",
+    ],
+    outline: [
+      { title: "Præsentation" },
+      { title: "Cases fra virkeligheden" },
+      { title: "Konkrete værktøjer til at gøre storhedsvanvid til en strategi" },
+      { title: "Spørgsmål" },
     ],
   },
   {

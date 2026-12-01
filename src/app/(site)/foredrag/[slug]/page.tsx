@@ -160,9 +160,15 @@ export default async function ForedragDetailPage({ params }: ForedragPageProps) 
           <div className="lg:pt-6">
             <h2 className="text-display-lg font-display text-navy">Om foredraget</h2>
             <div className="mt-6 flex flex-col gap-5 text-lg leading-[1.75] text-navy/80">
-              {talk.body.map((paragraph, index) => (
-                <p key={index}>{paragraph}</p>
-              ))}
+              {talk.body.map((part, index) =>
+                typeof part === "string" ? (
+                  <p key={index}>{part}</p>
+                ) : (
+                  <h3 key={index} className="mt-4 font-display text-[32px] leading-none text-navy">
+                    {part.heading}
+                  </h3>
+                ),
+              )}
             </div>
           </div>
           {aboutPhoto ? (
@@ -218,7 +224,9 @@ export default async function ForedragDetailPage({ params }: ForedragPageProps) 
                 <h3 className="mt-2 font-display text-[28px] leading-none text-navy">
                   {step.title}
                 </h3>
-                <p className="mt-3 text-base leading-relaxed text-navy/75">{step.text}</p>
+                {step.text ? (
+                  <p className="mt-3 text-base leading-relaxed text-navy/75">{step.text}</p>
+                ) : null}
               </li>
             ))}
           </ol>
