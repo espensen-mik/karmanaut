@@ -33,15 +33,19 @@ export default function OmOsPage() {
               Aalborgs mest kreative reklamebureauer og arbejdede sammen med både
               store og små organisationer. Fra Adidas til Sundhedsstyrelsen. Fra
               Københavns- og Brønderslev Kommune til KL. Fra Aalborg Universitet
-              til Forbrugerrådet TÆNK.
+              til Forbrugerrådet TÆNK. Vi var med til at tegne de første skitser
+              på Naturmødet i Hirtshals, lavede bosætningskampagner til
+              udkantskommuner og flyttede Råbjerg Mile til Rådhuspladsen i
+              København.
             </p>
             <p>
               I 2017 var Mikael medstifter og idémand bag LykkeLiga. Projektet var
               inspireret af vores datter Kaya, som har Downs syndrom. LykkeLiga har
               siden udviklet sig til en helt unik succes, som i høj grad er baseret
               på de samme principper, der nu ligger bag Karmanaut. I 2024 solgte vi
-              reklamebureauet for begge at dedikere os til LykkeLiga og andre gode
-              projekter.
+              reklamebureauet for begge at dedikere os til LykkeLiga. I 2026
+              etablerede vi så Karmabureauet Karmanaut for at bringe vores viden og
+              erfaring i spil i flere gode projekter.
             </p>
             <p>
               Da vi i 2007 blev forældre til Kaya forandrede det vores liv. Kaya
@@ -50,7 +54,7 @@ export default function OmOsPage() {
               at bygge et projekt op fra bunden kom tusindfold tilbage. Med
               Karmanaut vil vi engagere os i projekter, der gør verden lidt
               bedre. Om det er en bedre hverdag for medarbejderne i din virksomhed.
-              Et nytænkende projekt, der skaber trivsel. Eller kreative
+              Et nytænkende projekt, der skaber trivsel. Eller kreativ
               kommunikation, der får mennesker til at smile. Vi er færdige med at
               sælge for at sælge… Vi vil skabe karma.
             </p>
