@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Bebas_Neue, Inter } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 
 import { siteConfig } from "@/lib/constants/site";
 import "@/styles/globals.css";
@@ -96,6 +97,8 @@ export default function RootLayout({
           }}
         />
         {children}
+        {/* Vercel Web Analytics: cookieless visitor stats, see the Analytics tab on Vercel. */}
+        <Analytics />
       </body>
     </html>
   );
